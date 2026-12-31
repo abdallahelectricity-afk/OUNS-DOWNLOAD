@@ -1,0 +1,9 @@
+apk_bytes=176767138
+token=yes
+gh version 2.72.0 (2025-04-30)
+github.com
+  ✓ Logged in to github.com account abdallahelectricity-afk (GITHUB_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+a release with the same tag name already exists: v1.9
+rc=1
