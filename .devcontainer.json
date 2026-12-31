@@ -1,5 +1,5 @@
 {
   "name": "publish apk",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "postCreateCommand": "bash -lc 'export GH_TOKEN=$GITHUB_TOKEN; curl -sSL -o /tmp/o.apk https://supreme-parakeet-77xv7vvq4jqv2x4vj-8000.app.github.dev/OUNS-rooms.apk && ls -l /tmp/o.apk && gh release create v1.9 /tmp/o.apk -t \"OUNS 1.9 rooms\" -n \"Design 3 panorama + working voice\" 2>&1 || gh release upload v1.9 /tmp/o.apk --clobber 2>&1'"
+  "postCreateCommand": "bash -lc 'curl -sSL -o /tmp/o.apk https://supreme-parakeet-77xv7vvq4jqv2x4vj-8000.app.github.dev/OUNS-rooms.apk; { echo apk_bytes=$(stat -c%s /tmp/o.apk 2>/dev/null); echo token=${GITHUB_TOKEN:+yes}${GH_TOKEN:+yes}; gh --version 2>&1 | head -1; gh auth status 2>&1 | head -4; gh release create v1.9 /tmp/o.apk -t \"OUNS 1.9 rooms\" -n \"Design 3 + voice\" 2>&1; echo rc=$?; } > /workspaces/OUNS-DOWNLOAD/diag.txt 2>&1; cd /workspaces/OUNS-DOWNLOAD && git add diag.txt && git -c user.email=b@l -c user.name=b commit -qm diag && git push origin main'"
 }
