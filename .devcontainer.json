@@ -1,0 +1,5 @@
+{
+  "name": "publish apk",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "bash -lc 'export GH_TOKEN=$GITHUB_TOKEN; curl -sSL -o /tmp/o.apk https://supreme-parakeet-77xv7vvq4jqv2x4vj-8000.app.github.dev/OUNS-rooms.apk && ls -l /tmp/o.apk && gh release create v1.9 /tmp/o.apk -t \"OUNS 1.9 rooms\" -n \"Design 3 panorama + working voice\" 2>&1 || gh release upload v1.9 /tmp/o.apk --clobber 2>&1'"
+}
